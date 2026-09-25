@@ -120,11 +120,12 @@ public class PotencialFamiliaRepositoryAdapter implements PotencialFamiliaReposi
                      integrante.getTipoDiscapacidad(),
                      integrante.getTieneDiscapacidad(),
 
-                     // * Nuevo
                      Optional.ofNullable(integrante.getAlgunIntegranteTieneProblemaSalud()).orElse(0),
                      integrante.getViaIngresoNnaCedif(),
                      integrante.getMedioIngresoNnaCedif(),
                      integrante.getDescripcionOcupacion(),
+
+                     // * Nuevo
                      integrante.getOtraLenguaMaterna(),
                      integrante.getOtraCostumbre(),
                      integrante.getOtraInstitucionDerivadora(),
