@@ -20,7 +20,7 @@
     "build": {
       "permission": {
         "edit": "deny",
-        "bash": "deny",
+        "bash": "allow",
         "skill": {
           "*": "deny"
         },

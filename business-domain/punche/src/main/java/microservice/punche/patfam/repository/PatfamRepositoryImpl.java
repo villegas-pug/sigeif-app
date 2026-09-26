@@ -1,10 +1,6 @@
 package microservice.punche.patfam.repository;
 
-import java.util.HashSet;
-import java.util.Objects;
 import java.util.Optional;
-import java.util.Set;
-import java.util.stream.Collectors;
 import org.springframework.stereotype.Repository;
 import lombok.AllArgsConstructor;
 import microservice.punche.detpatfam.mappers.DetPatfamEntityMapper;
@@ -12,7 +8,6 @@ import microservice.punche.detpatfam.repository.DetPatfamJpaRepository;
 import microservice.punche.objetivoespecifico.models.Unidad;
 import microservice.punche.objetivoespecifico.repository.ObjetivoEspecificoRepository;
 import microservice.punche.patfam.mappers.PatfamEntityMapper;
-import microservice.punche.patfam.models.DetPatfam;
 import microservice.punche.patfam.models.Patfam;
 import microservice.punche.taller.mappers.TallerEntityMapper;
 import microservice.punche.taller.model.Taller;
@@ -116,12 +111,6 @@ public class PatfamRepositoryImpl implements PatfamRepository {
       // * 1. Cabecera:
       PatfamEntity oldPatfam = this.patfamJpaRepository.findById(patfam.getIdPatfam()).get();
 
-      // * Ids del detalle que vienen de la base de datos
-      Set<Long> idsDetPatfamPersit = oldPatfam.getDetPatfam()
-            .stream()
-            .map(DetPatfamEntity::getIdDetPatfam)
-            .collect(Collectors.toSet());
-
       // * Merge
       this.patfamMapper.fromModelToEntity(patfam, oldPatfam);
 
@@ -184,23 +173,6 @@ public class PatfamRepositoryImpl implements PatfamRepository {
          this.detPatfamJpaRepository.save(oldDetPatfam);
 
       });
-
-      // * Elimina registros persistidos que no se incluyeron en la actualización
-      Set<Long> idsDetPatfamSource = new HashSet<>(
-            patfam.getDetPatfam()
-                  .stream()
-                  .map(DetPatfam::getIdDetPatfam)
-                  .filter(Objects::nonNull)
-                  .collect(Collectors.toSet()));
-
-      for (Long idDetPatfamPersist : idsDetPatfamPersit) {
-         if (!idsDetPatfamSource.contains(idDetPatfamPersist)) {
-            this.detPatfamJpaRepository.findById(idDetPatfamPersist).map(detPatfam -> {
-               detPatfam.setEliminado(1); // ! Eliminado
-               return detPatfam;
-            });
-         }
-      }
 
       return this.patfamMapper.toModel(oldPatfam);
    }
