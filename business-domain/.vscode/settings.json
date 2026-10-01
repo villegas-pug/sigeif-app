@@ -28,7 +28,8 @@
       "statusBar.debuggingBackground": "#557c9b",
       "statusBar.debuggingForeground": "#e7e7e7",
       "activityBar.activeBorder": "#15202b",
-      "activityBarTop.activeBorder": "#15202b"
+      "activityBarTop.activeBorder": "#15202b",
+      "statusBar.inactiveBackground": "#557c9b"
    },
    "peacock.color": "#557c9b",
    "java.compile.nullAnalysis.mode": "automatic",
