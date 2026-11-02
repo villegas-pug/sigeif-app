@@ -1,6 +1,7 @@
 package microservice.punche.zona.repository;
 
 import java.sql.Array;
+import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Struct;
 import java.util.HashMap;
@@ -9,6 +10,7 @@ import java.util.Map;
 import javax.sql.DataSource;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.simple.SimpleJdbcCall;
+import org.springframework.jdbc.datasource.DataSourceUtils;
 import org.springframework.stereotype.Repository;
 import lombok.extern.log4j.Log4j2;
 import microservice.punche.aliado.model.AliadoDto;
@@ -42,7 +44,12 @@ public class ZonaIntervencionRepositoryImpl extends BaseOracleRepository impleme
    @Override
    public void saveZonaIntervencion(ZonaIntervencionSaveDto zonaIntervencion) {
 
-      try (OracleConnection conn = this.dataSource.getConnection().unwrap(OracleConnection.class)) {
+      // Reutiliza la conexión de la transacción del servicio (no abre una segunda).
+      Connection rawConn = DataSourceUtils.getConnection(this.dataSource);
+
+      try {
+
+         OracleConnection conn = rawConn.unwrap(OracleConnection.class);
 
          // Extrae la información de la zona de intervención del DTO de entrada.
          ZonaIntervencionResponse zona = zonaIntervencion.getZonaIntervencion();
@@ -144,6 +151,9 @@ public class ZonaIntervencionRepositoryImpl extends BaseOracleRepository impleme
       } catch (SQLException e) {
          log.error("Error al guardar: {}", e.getMessage(), e);
          throw new RuntimeException("Error al guardar zona de intervención", e);
+      } finally {
+         // No usar close(): la conexión pertenece a la transacción.
+         DataSourceUtils.releaseConnection(rawConn, this.dataSource);
       }
 
    }

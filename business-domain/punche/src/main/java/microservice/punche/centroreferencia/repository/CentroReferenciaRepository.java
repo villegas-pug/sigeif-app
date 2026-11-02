@@ -1,5 +1,6 @@
 package microservice.punche.centroreferencia.repository;
 
+import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Struct;
 import java.sql.Types;
@@ -11,6 +12,7 @@ import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.SqlParameter;
 import org.springframework.jdbc.core.simple.SimpleJdbcCall;
+import org.springframework.jdbc.datasource.DataSourceUtils;
 import org.springframework.stereotype.Repository;
 import lombok.AllArgsConstructor;
 import lombok.extern.log4j.Log4j2;
@@ -96,7 +98,12 @@ public class CentroReferenciaRepository {
             centroRefDto.getContacto()
       };
 
-      try (OracleConnection conn = dataSource.getConnection().unwrap(OracleConnection.class)) {
+      // Reutiliza la conexión de la transacción del servicio (no abre una segunda).
+      Connection rawConn = DataSourceUtils.getConnection(dataSource);
+
+      try {
+
+         OracleConnection conn = rawConn.unwrap(OracleConnection.class);
 
          Struct centroRefParam = conn.createStruct("O_CENTRO_REFERENCIA", centroRefValues);
 
@@ -110,6 +117,9 @@ public class CentroReferenciaRepository {
 
       } catch (SQLException e) {
          log.error("Error al guardar el centro de referencia: {}", e.getMessage());
+      } finally {
+         // No usar close(): la conexión pertenece a la transacción.
+         DataSourceUtils.releaseConnection(rawConn, dataSource);
       }
 
    }
