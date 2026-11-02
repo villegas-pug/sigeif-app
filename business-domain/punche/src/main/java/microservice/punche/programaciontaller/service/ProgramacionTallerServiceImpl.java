@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import lombok.AllArgsConstructor;
 import microservice.punche.detpatfam.repository.DetPatfamRepository;
+import microservice.punche.programaciontallerfamilia.dtos.ProgramacionTallerFamiliaResumenResponse;
 import microservice.punche.programaciontaller.dtos.ProgramacionTallerResponse;
 import microservice.punche.programaciontaller.mappers.ProgramacionTallerResponseMapper;
 import microservice.punche.programaciontaller.model.ProgramacionTaller;
@@ -81,6 +82,13 @@ public class ProgramacionTallerServiceImpl implements ProgramacionTallerService 
    @Transactional
    public void uploadAnexoProgramacionTaller(Long idProgTaller, String anexoName, byte[] anexo) {
       this.repository.uploadAnexoProgramacionTaller(idProgTaller, anexoName, anexo);
+   }
+
+   @Override
+   @Transactional(readOnly = true)
+   public List<ProgramacionTallerFamiliaResumenResponse> findProgramacionesTallerByFamiliaAndTaller(Long idFamilia,
+         Integer idTaller) {
+      return this.repository.findProgramacionesTallerByFamiliaAndTaller(idFamilia, idTaller);
    }
 
 }

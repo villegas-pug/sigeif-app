@@ -5,6 +5,7 @@ import lombok.Data;
 @Data
 public class CentroDTO {
 
+    private Long idEspInterv;
     private Long idUnidadOrganica;
     private String nombreUnidad;
     private Integer centroUbigeo;

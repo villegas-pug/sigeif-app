@@ -12,6 +12,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 import microservice.punche.programaciontaller.mappers.ProgramacionTallerEntityMapper;
 import microservice.punche.programaciontaller.model.ProgramacionTaller;
+import microservice.punche.programaciontallerfamilia.dtos.ProgramacionTallerFamiliaResumenResponse;
 import microservice.punche.programaciontallerfamilia.repository.ProgramacionTallerFamiliaJpaRepositiry;
 import microservice.punche.taller.mappers.TallerEntityMapper;
 import microservice.punche.taller.repository.TallerJpaRepository;
@@ -209,6 +210,12 @@ public class ProgramacionTallerRepositoryImpl extends BaseOracleRepository imple
                               progTaller.setAnexoNombre(anexoName);
                               this.progTallerJpaRepo.save(progTaller);
                         });
+      }
+
+      @Override
+      public List<ProgramacionTallerFamiliaResumenResponse> findProgramacionesTallerByFamiliaAndTaller(Long idFamilia,
+                  Integer idTaller) {
+            return this.progTallerFamJpaRepo.findResumenByFamiliaAndTaller(idFamilia, idTaller);
       }
 
 }

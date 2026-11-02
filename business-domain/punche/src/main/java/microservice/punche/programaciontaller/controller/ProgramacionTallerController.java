@@ -5,6 +5,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
+import microservice.punche.programaciontallerfamilia.dtos.ProgramacionTallerFamiliaResumenResponse;
 import microservice.punche.programaciontaller.dtos.CreateProgramacionTallerRequest;
 import microservice.punche.programaciontaller.dtos.ProgramacionTallerResponse;
 import microservice.punche.programaciontaller.dtos.UpdateProgramacionTallerRequest;
@@ -85,6 +86,17 @@ public class ProgramacionTallerController {
                                     .message(ApiResponseStatus.SUCCESS.getMessage())
                                     .data(this.service.findProgramacionTalleresByParams(idServicio, anio, mes,
                                                 idZona))
+                                    .build());
+      }
+
+      @GetMapping(path = { "/findProgramacionesTallerByFamiliaAndTaller" })
+      public ResponseEntity<ApiResponse<List<ProgramacionTallerFamiliaResumenResponse>>> findProgramacionesTallerByFamiliaAndTaller(
+                  @RequestParam Long idFamilia, @RequestParam Integer idTaller) {
+            return ResponseEntity.ok(
+                        ApiResponse
+                                    .<List<ProgramacionTallerFamiliaResumenResponse>>builder()
+                                    .message(ApiResponseStatus.SUCCESS.getMessage())
+                                    .data(this.service.findProgramacionesTallerByFamiliaAndTaller(idFamilia, idTaller))
                                     .build());
       }
 

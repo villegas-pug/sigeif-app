@@ -25,7 +25,6 @@ public class AnexoPregutasDto {
    private String tipoDato1;
    private String tipoDato2;
    private String condicion;
-
    private String modoControl;
    private String vistaControl;
    private String editable;
@@ -43,8 +42,9 @@ public class AnexoPregutasDto {
    private Integer reqObligatoria1Cierre;
    private Integer reqObligatoria2Cierre;
    private String bloqSubmitSiInvalido;
-
-   // * Nuevo
    private String defaultValueBifurcaciones;
    private String defaultValue;
+
+   // * Nuevo
+   private String condRangoLongitud;
 }

@@ -48,5 +48,7 @@ public class AnexoCabeceraResponse {
     private Integer idPersonal;
     private String nombrePersonal;
     private String codigoNNA;
+    private String sede;
+    private String espIntervUbicacion;
 
 }

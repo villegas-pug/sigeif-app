@@ -48,4 +48,7 @@ public class CreateAnexoEvaluacionRequest {
     private String modalidad;
     private String centro;
 
+    // ? Nuevo (opcional)
+    private Long idEspInterv;
+
 }

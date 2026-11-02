@@ -154,7 +154,7 @@ public class AnexoRespuestaRepositoryImpl extends BaseOracleRepository implement
          String respuestasJson = mapper.writeValueAsString(request.getRespuestas());
 
          // Crear stored procedure
-         StoredProcedureQuery query = entityManager.createStoredProcedureQuery("USP_CREAR_ANEXO_COMPLETO");
+         StoredProcedureQuery query = entityManager.createStoredProcedureQuery("USP_CREAR_ANEXO_COMPLETO_V2");
 
          // =========================
          // Registrar parámetros IN
@@ -177,6 +177,7 @@ public class AnexoRespuestaRepositoryImpl extends BaseOracleRepository implement
 
          // ? Nuevo
          query.registerStoredProcedureParameter("p_id_servicio_padre", Integer.class, ParameterMode.IN);
+         query.registerStoredProcedureParameter("p_id_esp_interv", Long.class, ParameterMode.IN);
 
          // =========================
          // Registrar parámetros OUT
@@ -212,6 +213,7 @@ public class AnexoRespuestaRepositoryImpl extends BaseOracleRepository implement
          query.setParameter("p_modalidad", request.getModalidad());
          query.setParameter("p_centro", request.getCentro());
          query.setParameter("p_id_servicio_padre", InabifServices.EDUCALLE.getId());
+         query.setParameter("p_id_esp_interv", request.getIdEspInterv());
 
          // =========================
          // Ejecutar procedure
@@ -291,6 +293,8 @@ public class AnexoRespuestaRepositoryImpl extends BaseOracleRepository implement
                .idPersonal(((Number) row[22]).intValue())
                .nombrePersonal((String) row[23])
                .codigoNNA((String) row[24])
+               .sede((String) row[25])
+               .espIntervUbicacion((String) row[26])
                .build();
          lista.add(dto);
       }

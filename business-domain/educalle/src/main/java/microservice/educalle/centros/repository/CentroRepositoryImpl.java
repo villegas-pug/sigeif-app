@@ -27,6 +27,7 @@ public class CentroRepositoryImpl implements CentroRepository {
                                                 "P_CURSOR",
                                                 (rs, rowNum) -> {
                                                         CentroDTO dto = new CentroDTO();
+                                                        dto.setIdEspInterv(rs.getLong("IDESPINTERV"));
                                                         dto.setIdUnidadOrganica(rs.getLong("IDUNIDADORGANICA"));
                                                         dto.setNombreUnidad(rs.getString("UORNOMBRE"));
                                                         dto.setCentroUbigeo(rs.getInt("CENTROUBIGEO"));
