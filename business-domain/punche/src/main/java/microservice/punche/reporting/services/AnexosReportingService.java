@@ -30,4 +30,6 @@ public interface AnexosReportingService {
 
     byte[] generateTsvExcelReport(LocalDate fechaIni, LocalDate fechaFin, Long idZona);
 
+    byte[] generateCrianzaExcelReport(LocalDate fechaIni, LocalDate fechaFin, Long idZona);
+
 }

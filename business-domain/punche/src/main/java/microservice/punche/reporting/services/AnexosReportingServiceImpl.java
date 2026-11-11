@@ -96,6 +96,12 @@ public class AnexosReportingServiceImpl extends BaseReportingService
         return generateExcelReport(dataset);
     }
 
+    @Override
+    public byte[] generateCrianzaExcelReport(LocalDate fechaIni, LocalDate fechaFin, Long idZona) {
+        List<Map<String, Object>> dataset = this.repository.executePuncheCrianzaListar(fechaIni, fechaFin, idZona);
+        return generateExcelReport(dataset);
+    }
+
     private byte[] generateExcelReport(List<Map<String, Object>> dataset) {
         if (dataset == null || dataset.isEmpty()) {
             throw new NotFoundException();

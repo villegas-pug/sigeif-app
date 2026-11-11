@@ -39,6 +39,16 @@ public class IntervencionReportingServiceImpl extends BaseReportingService
     }
 
     @Override
+    public byte[] generatePatfamExcelReport(LocalDate fechaIni, LocalDate fechaFin, Long idZona) {
+        List<Map<String, Object>> dataset = this.repository.executePatfamListar(fechaIni, fechaFin, idZona);
+        if (dataset == null || dataset.isEmpty()) {
+            throw new NotFoundException();
+        }
+
+        return super.apachePOIReportingService.generateDynamicExcelFile("░", dataset);
+    }
+
+    @Override
     protected String getBaseTemplatePath() {
         return "/templates/4.reporting/";
     }

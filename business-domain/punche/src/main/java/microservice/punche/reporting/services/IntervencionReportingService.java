@@ -8,4 +8,6 @@ public interface IntervencionReportingService {
 
     byte[] generateTalleresFamiliasExcelReport(LocalDate fechaIni, LocalDate fechaFin, Long idZona);
 
+    byte[] generatePatfamExcelReport(LocalDate fechaIni, LocalDate fechaFin, Long idZona);
+
 }

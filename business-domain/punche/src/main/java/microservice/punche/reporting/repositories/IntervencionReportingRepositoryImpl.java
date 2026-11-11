@@ -42,4 +42,14 @@ public class IntervencionReportingRepositoryImpl extends BaseOracleRepository
         return super.executeProcedureAndFetchResult("PRC_PUNCHE_TALLERES_FAMILIAS_LISTAR", inParams, CURSOR_OUT);
     }
 
+    @Override
+    public List<Map<String, Object>> executePatfamListar(LocalDate fechaIni, LocalDate fechaFin, Long idZona) {
+        Map<String, Object> inParams = new HashMap<>();
+        inParams.put("p_fecha_ini", fechaIni != null ? Date.valueOf(fechaIni) : null);
+        inParams.put("p_fecha_fin", fechaFin != null ? Date.valueOf(fechaFin) : null);
+        inParams.put("p_id_zona", idZona);
+
+        return super.executeProcedureAndFetchResult("PRC_PUNCHE_PATFAM_LISTAR", inParams, CURSOR_OUT);
+    }
+
 }

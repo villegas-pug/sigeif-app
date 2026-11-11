@@ -32,4 +32,6 @@ public interface AnexosReportingRepository {
 
     List<Map<String, Object>> executeTsvListar(LocalDate fechaIni, LocalDate fechaFin, Long idZona);
 
+    List<Map<String, Object>> executePuncheCrianzaListar(LocalDate fechaIni, LocalDate fechaFin, Long idZona);
+
 }

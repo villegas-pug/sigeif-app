@@ -100,6 +100,12 @@ public class AnexosReportingRepositoryImpl extends BaseOracleRepository
                 buildInParams(fechaIni, fechaFin, idZona), CURSOR_OUT);
     }
 
+    @Override
+    public List<Map<String, Object>> executePuncheCrianzaListar(LocalDate fechaIni, LocalDate fechaFin, Long idZona) {
+        return super.executeProcedureAndFetchResult("PRC_PUNCHE_CRIANZA_LISTAR",
+                buildInParams(fechaIni, fechaFin, idZona), CURSOR_OUT);
+    }
+
     private Map<String, Object> buildInParams(LocalDate fechaIni, LocalDate fechaFin, Long idZona) {
         Map<String, Object> inParams = new HashMap<>();
         inParams.put("p_fecha_ini", fechaIni != null ? Date.valueOf(fechaIni) : null);

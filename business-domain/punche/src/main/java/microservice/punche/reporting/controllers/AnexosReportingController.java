@@ -149,6 +149,16 @@ public class AnexosReportingController extends BaseRestController {
         return super.buildDownloadResponseEntity(buildFilename("rpt_tsv", fechaIni, fechaFin, idZona), file);
     }
 
+    @GetMapping(path = { "/generateCrianzaExcelReport" })
+    public ResponseEntity<byte[]> generateCrianzaExcelReport(
+                @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaIni,
+                @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaFin,
+                @RequestParam(required = false) Long idZona) {
+
+        byte[] file = this.service.generateCrianzaExcelReport(fechaIni, fechaFin, idZona);
+        return super.buildDownloadResponseEntity(buildFilename("rpt_crianza", fechaIni, fechaFin, idZona), file);
+    }
+
     private static String buildFilename(String baseName, LocalDate fechaIni, LocalDate fechaFin, Long idZona) {
         String zonaSuffix = idZona != null ? "_z" + idZona : "";
 

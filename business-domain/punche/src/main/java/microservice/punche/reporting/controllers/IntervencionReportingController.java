@@ -39,6 +39,16 @@ public class IntervencionReportingController extends BaseRestController {
         return super.buildDownloadResponseEntity(buildFilename("rpt_talleres", fechaIni, fechaFin, idZona), file);
     }
 
+    @GetMapping(path = { "/generatePatfamExcelReport" })
+    public ResponseEntity<byte[]> generatePatfamExcelReport(
+                @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaIni,
+                @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaFin,
+                @RequestParam(required = false) Long idZona) {
+
+        byte[] file = this.service.generatePatfamExcelReport(fechaIni, fechaFin, idZona);
+        return super.buildDownloadResponseEntity(buildFilename("rpt_patfam", fechaIni, fechaFin, idZona), file);
+    }
+
     private static String buildFilename(String baseName, LocalDate fechaIni, LocalDate fechaFin, Long idZona) {
         String zonaSuffix = idZona != null ? "_z" + idZona : "";
 
