@@ -1,7 +1,6 @@
 spring:
    datasource:
-      url: jdbc:oracle:thin:@172.19.0.42:1521:INABIF02
-      username: devuser # devuser | USRSEGURIDAD | Prod: USRSEGURIDAD
-      password: D3vUs3r$2025 # D3vUs3r$2025 | C0ntr4s3n4$3gur4 | Prod: QL7nstYOMwxQ
+      url: jdbc:oracle:thin:@172.19.0.56:1521:INABIF02
+      username: USRSEGURIDAD # USRSEGURIDAD
+      password: SIsFGi6K9YbFNOc4DjJMs3SW1qY#7a
       driver-class-name: oracle.jdbc.OracleDriver
-      
