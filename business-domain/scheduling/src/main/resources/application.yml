@@ -104,6 +104,60 @@ schedulers:
                output-path: ${schedulers.punche.output-path}/excel/
                file-name: rpt_prog_talleres
                cron: '0 0 6 * * *' # ? 06:00 AM
+      patfam:
+         enabled: true
+         report:
+            excel:
+               enabled: true
+               output-path: ${schedulers.punche.output-path}/excel/
+               file-name: rpt_patfam
+               cron: '0 5 6 * * *' # ? 06:05 AM
+               id-zona: -1
+      capacitaciones:
+         enabled: true
+         report:
+            excel:
+               enabled: true
+               output-path: ${schedulers.punche.output-path}/excel/
+               file-name: rpt_capacitaciones
+               cron: '0 10 6 * * *' # ? 06:10 AM
+               id-zona: -1
+      emprendimientos:
+         enabled: true
+         report:
+            excel:
+               enabled: true
+               output-path: ${schedulers.punche.output-path}/excel/
+               file-name: rpt_emprendimientos
+               cron: '0 15 6 * * *' # ? 06:15 AM
+               id-zona: -1
+      referencia-derivacion:
+         enabled: true
+         report:
+            excel:
+               enabled: true
+               output-path: ${schedulers.punche.output-path}/excel/
+               file-name: rpt_referencia_derivacion
+               cron: '0 20 6 * * *' # ? 06:20 AM
+               id-zona: -1
+      seguimiento-servicio-familia:
+         enabled: true
+         report:
+            excel:
+               enabled: true
+               output-path: ${schedulers.punche.output-path}/excel/
+               file-name: rpt_seguimiento_servicio_familia
+               cron: '0 25 6 * * *' # ? 06:25 AM
+               id-zona: -1
+      seguimiento-progreso:
+         enabled: true
+         report:
+            excel:
+               enabled: true
+               output-path: ${schedulers.punche.output-path}/excel/
+               file-name: rpt_seguimiento_progreso
+               cron: '0 30 6 * * *' # ? 06:30 AM
+               id-zona: -1
    siges: # ? » SIGES
       enabled: true
       output-path: reports/siges/
