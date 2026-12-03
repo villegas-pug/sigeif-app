@@ -12,4 +12,6 @@ public interface IntervencionReportingRepository {
 
     List<Map<String, Object>> executePatfamListar(LocalDate fechaIni, LocalDate fechaFin, Long idZona);
 
+    List<Map<String, Object>> executeTalleresParticipantesListar(LocalDate fechaIni, LocalDate fechaFin, Long idZona);
+
 }
