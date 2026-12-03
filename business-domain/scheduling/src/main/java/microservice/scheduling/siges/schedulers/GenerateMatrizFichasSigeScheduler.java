@@ -11,6 +11,7 @@ import lombok.AllArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 import microservice.scheduling.siges.domain.GenerateMatrizFichasSigeUseCase;
 import microservice.scheduling.siges.properties.MatrizFichasSigeProperties;
+import microservice.scheduling.shared.configs.StartupTaskRunner;
 import microservice.scheduling.shared.scheduler.BaseScheduler;
 
 @Log4j2
@@ -23,6 +24,7 @@ public class GenerateMatrizFichasSigeScheduler
 
    private final GenerateMatrizFichasSigeUseCase useCase;
    private final MatrizFichasSigeProperties properties;
+   private final StartupTaskRunner startupTaskRunner;
 
    @Scheduled(cron = "${schedulers.siges.matriz_fichas_siges.report.excel.cron}")
    void generateMatrizFichasSigeReport() throws IOException {
@@ -34,7 +36,7 @@ public class GenerateMatrizFichasSigeScheduler
    @Override
    public void run(String... args) throws Exception {
       // * Descomentar solo para ejecuciones manuales en dev:
-      this.generateMatrizFichasSigeReport();
+      this.startupTaskRunner.runAsync(this.properties.getExcel().getFileName(), this::generateMatrizFichasSigeReport);
    }
 
 }

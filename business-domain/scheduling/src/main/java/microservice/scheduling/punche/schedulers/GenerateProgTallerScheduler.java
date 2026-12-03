@@ -9,6 +9,7 @@ import lombok.AllArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 import microservice.scheduling.punche.domain.GenerateProgTallerUseCase;
 import microservice.scheduling.punche.properties.ProgTallerProperties;
+import microservice.scheduling.shared.configs.StartupTaskRunner;
 import microservice.scheduling.shared.scheduler.BaseScheduler;
 
 @Component
@@ -19,6 +20,7 @@ public class GenerateProgTallerScheduler extends BaseScheduler implements Comman
 
    private final GenerateProgTallerUseCase useCase;
    private final ProgTallerProperties properties;
+   private final StartupTaskRunner startupTaskRunner;
 
    @Scheduled(cron = "${schedulers.punche.prog-taller.report.excel.cron}")
    private void generateProgTallerReport() throws IOException {
@@ -29,7 +31,7 @@ public class GenerateProgTallerScheduler extends BaseScheduler implements Comman
 
    @Override
    public void run(String... args) throws Exception {
-      this.generateProgTallerReport();
+      this.startupTaskRunner.runAsync(this.properties.getExcel().getFileName(), this::generateProgTallerReport);
    }
 
 }
