@@ -44,6 +44,25 @@ public class FamiliaExcelReportingService extends BaseReportingService implement
    private static final String CONSEJERIA_FILE_NAME = "plantilla_familia_consejeria.xlsx";
    private static final int CONSEJERIA_START_ROW = 4;
 
+   // Plan de acción (sesiones PATFAM): el orden del cursor de PRC_CEDIF_PATFAM_SESIONES_LISTAR
+   // (13 columnas) debe coincidir con las columnas A..M de la plantilla:
+   // CENTRO_ATENCION, COD_CUIDADOR_PRINCIPAL, APELLIDO_PATERNO_CUIDADOR,
+   // APELLIDO_MATERNO_CUIDADOR, NOMBRES_CUIDADOR, PROFESIONAL_INTERVENCION,
+   // FECHA_REGISTRO_PLAN (texto DD/MM/YYYY), AREA, OBJETIVO, COMPROMISO,
+   // FECHA_SESION (texto DD/MM/YYYY), N_EVALUACION, VALORIZACION.
+   // Los datos se escriben desde la fila PLAN_ACCION_START_ROW (base 1).
+   private static final String PLAN_ACCION_FILE_NAME = "plantilla_familia_plan_accion.xlsx";
+   private static final int PLAN_ACCION_START_ROW = 4;
+
+   // Intervención familiar: el orden del cursor de PRC_CEDIF_INTERVENCION_FAMILIAR_LISTAR
+   // (11 columnas) debe coincidir con las columnas A..K de la plantilla:
+   // CENTRO_ATENCION, COD_CUIDADOR_PRINCIPAL, APELLIDO_PATERNO_CUIDADOR,
+   // APELLIDO_MATERNO_CUIDADOR, NOMBRES_CUIDADOR, PROFESIONAL_INTERVENCION,
+   // FECHA (texto DD/MM/YYYY), INTERVENCION, TALLER, TEMA, ASISTIO ('SI'/'NO'/null).
+   // Los datos se escriben desde la fila INTERVENCION_START_ROW (base 1).
+   private static final String INTERVENCION_FILE_NAME = "plantilla_familia_intervencion.xlsx";
+   private static final int INTERVENCION_START_ROW = 4;
+
    private final FamiliaReportingRepositoryPort repository;
 
    @Override
@@ -93,6 +112,40 @@ public class FamiliaExcelReportingService extends BaseReportingService implement
 
       return super.excelTemplateReportingService.generateFromTemplate(BASE_PATH, CONSEJERIA_FILE_NAME,
             ExcelTemplateOptions.startingAtRow(CONSEJERIA_START_ROW), dataset);
+   }
+
+   @Override
+   @Transactional(readOnly = true)
+   public byte[] generateFamiliaPlanAccionExcelReport(LocalDate fechaIni, LocalDate fechaFin,
+         Integer idUnidadOrganica) {
+      this.validateFilters(fechaIni, fechaFin, idUnidadOrganica);
+
+      List<Map<String, Object>> dataset = this.repository.listFamiliaPatfamSesiones(fechaIni, fechaFin,
+            idUnidadOrganica);
+
+      if (dataset == null || dataset.isEmpty()) {
+         throw new NotFoundException();
+      }
+
+      return super.excelTemplateReportingService.generateFromTemplate(BASE_PATH, PLAN_ACCION_FILE_NAME,
+            ExcelTemplateOptions.startingAtRow(PLAN_ACCION_START_ROW), dataset);
+   }
+
+   @Override
+   @Transactional(readOnly = true)
+   public byte[] generateFamiliaIntervencionExcelReport(LocalDate fechaIni, LocalDate fechaFin,
+         Integer idUnidadOrganica) {
+      this.validateFilters(fechaIni, fechaFin, idUnidadOrganica);
+
+      List<Map<String, Object>> dataset = this.repository.listFamiliaIntervencion(fechaIni, fechaFin,
+            idUnidadOrganica);
+
+      if (dataset == null || dataset.isEmpty()) {
+         throw new NotFoundException();
+      }
+
+      return super.excelTemplateReportingService.generateFromTemplate(BASE_PATH, INTERVENCION_FILE_NAME,
+            ExcelTemplateOptions.startingAtRow(INTERVENCION_START_ROW), dataset);
    }
 
    private void validateFilters(LocalDate fechaIni, LocalDate fechaFin, Integer idUnidadOrganica) {

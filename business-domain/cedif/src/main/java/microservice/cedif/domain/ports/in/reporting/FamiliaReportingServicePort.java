@@ -12,4 +12,10 @@ public interface FamiliaReportingServicePort {
    public byte[] generateFamiliaConsejeriaExcelReport(LocalDate fechaIni, LocalDate fechaFin,
          Integer idUnidadOrganica);
 
+   public byte[] generateFamiliaPlanAccionExcelReport(LocalDate fechaIni, LocalDate fechaFin,
+         Integer idUnidadOrganica);
+
+   public byte[] generateFamiliaIntervencionExcelReport(LocalDate fechaIni, LocalDate fechaFin,
+         Integer idUnidadOrganica);
+
 }

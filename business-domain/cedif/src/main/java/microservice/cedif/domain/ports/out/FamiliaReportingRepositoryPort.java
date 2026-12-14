@@ -15,4 +15,10 @@ public interface FamiliaReportingRepositoryPort {
    public List<Map<String, Object>> listFamiliaConsejeria(LocalDate fechaIni, LocalDate fechaFin,
          Integer idUnidadOrganica);
 
+   public List<Map<String, Object>> listFamiliaPatfamSesiones(LocalDate fechaIni, LocalDate fechaFin,
+         Integer idUnidadOrganica);
+
+   public List<Map<String, Object>> listFamiliaIntervencion(LocalDate fechaIni, LocalDate fechaFin,
+         Integer idUnidadOrganica);
+
 }

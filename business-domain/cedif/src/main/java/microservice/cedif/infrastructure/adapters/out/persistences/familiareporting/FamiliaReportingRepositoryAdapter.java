@@ -50,4 +50,27 @@ public class FamiliaReportingRepositoryAdapter extends BaseOracleRepository impl
       return this.executeProcedureAndFetchResult("PRC_CEDIF_CONSEJERIA_FAMILIAR_LISTAR", inParams, "p_cursor_out");
    }
 
+   @Override
+   public List<Map<String, Object>> listFamiliaPatfamSesiones(LocalDate fechaIni, LocalDate fechaFin,
+         Integer idUnidadOrganica) {
+      Map<String, Object> inParams = new HashMap<>();
+      inParams.put("p_fecha_ini", fechaIni != null ? java.sql.Date.valueOf(fechaIni) : null);
+      inParams.put("p_fecha_fin", fechaFin != null ? java.sql.Date.valueOf(fechaFin) : null);
+      // -1 equivale a todas las unidades orgánicas
+      inParams.put("p_id_unidad_organica", idUnidadOrganica != null ? idUnidadOrganica : -1);
+      return this.executeProcedureAndFetchResult("PRC_CEDIF_PATFAM_SESIONES_LISTAR", inParams, "p_cursor_out");
+   }
+
+   @Override
+   public List<Map<String, Object>> listFamiliaIntervencion(LocalDate fechaIni, LocalDate fechaFin,
+         Integer idUnidadOrganica) {
+      Map<String, Object> inParams = new HashMap<>();
+      inParams.put("p_fecha_ini", fechaIni != null ? java.sql.Date.valueOf(fechaIni) : null);
+      inParams.put("p_fecha_fin", fechaFin != null ? java.sql.Date.valueOf(fechaFin) : null);
+      // -1 equivale a todas las unidades orgánicas
+      inParams.put("p_id_unidad_organica", idUnidadOrganica != null ? idUnidadOrganica : -1);
+      return this.executeProcedureAndFetchResult("PRC_CEDIF_INTERVENCION_FAMILIAR_LISTAR", inParams,
+            "p_cursor_out");
+   }
+
 }
