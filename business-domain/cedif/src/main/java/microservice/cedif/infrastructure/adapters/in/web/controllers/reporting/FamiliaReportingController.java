@@ -27,4 +27,27 @@ public class FamiliaReportingController extends BaseRestController {
       return super.buildDownloadResponseEntity("ficha_familia_cedif.xlsx", reporting);
    }
 
+   @GetMapping(path = { "/generateFamiliaTallerOcupacionalExcelReport" })
+   public ResponseEntity<byte[]> generateFamiliaTallerOcupacionalExcelReport(
+         @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaIni,
+         @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaFin,
+         @RequestParam(required = false) Integer idUnidadOrganica) {
+
+      byte[] reporting = this.service.generateFamiliaTallerOcupacionalExcelReport(fechaIni, fechaFin,
+            idUnidadOrganica);
+
+      return super.buildDownloadResponseEntity("familia_taller_ocupacional_cedif.xlsx", reporting);
+   }
+
+   @GetMapping(path = { "/generateFamiliaConsejeriaExcelReport" })
+   public ResponseEntity<byte[]> generateFamiliaConsejeriaExcelReport(
+         @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaIni,
+         @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaFin,
+         @RequestParam(required = false) Integer idUnidadOrganica) {
+
+      byte[] reporting = this.service.generateFamiliaConsejeriaExcelReport(fechaIni, fechaFin, idUnidadOrganica);
+
+      return super.buildDownloadResponseEntity("familia_consejeria_cedif.xlsx", reporting);
+   }
+
 }

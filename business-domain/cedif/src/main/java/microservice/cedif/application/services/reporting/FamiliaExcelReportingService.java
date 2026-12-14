@@ -23,17 +23,33 @@ public class FamiliaExcelReportingService extends BaseReportingService implement
    private static final String FILE_NAME = "plantilla_familia_datos.xlsx";
    private static final int START_ROW = 4;
 
+   // Taller ocupacional: el orden del cursor de PRC_CEDIF_TALLER_OCUPACIONAL_LISTAR
+   // (14 columnas) debe coincidir con las columnas A..N de la plantilla:
+   // CENTRO_ATENCION, COD_CUIDADOR_PRINCIPAL, APELLIDO_PATERNO_CUIDADOR,
+   // APELLIDO_MATERNO_CUIDADOR, NOMBRES_CUIDADOR, ANIO_INSCRIPCION, FECHA_REGISTRO,
+   // PROFESIONAL_ENCARGADO_EVALUACION, MOTIVACION_TALLERES_OCUPACIONAL,
+   // TALLERES_INTERES_CEDIF, TURNO_TALLER, N_VECES_CAPACITACION_TALLER,
+   // MOTIVO_INGRESO_TALLER, EMPRENDIMIENTO_PERSONAL_FAMILIAR.
+   // Los datos se escriben desde la fila TALLER_OCUPACIONAL_START_ROW (base 1).
+   private static final String TALLER_OCUPACIONAL_FILE_NAME = "plantilla_familia_taller_ocupacional.xlsx";
+   private static final int TALLER_OCUPACIONAL_START_ROW = 4;
+
+   // Consejería familiar: el orden del cursor de PRC_CEDIF_CONSEJERIA_FAMILIAR_LISTAR
+   // (13 columnas) debe coincidir con las columnas A..M de la plantilla:
+   // CENTRO_ATENCION, COD_CUIDADOR_PRINCIPAL, APELLIDO_PATERNO_CUIDADOR,
+   // APELLIDO_MATERNO_CUIDADOR, NOMBRES_CUIDADOR, FECHA_APLICACION_FICHA (texto DD/MM/YYYY),
+   // CASO_DERIVADO_POR, TIPO_PROBLEMA_FAMILIAR, SITUACION_PROBLEMA, DIAGNOSTICO_SOCIAL,
+   // DIAGNOSTICO_PSICOLOGICO, PROFESIONAL_TRABAJO_SOCIAL, PROFESIONAL_PSICOLOGIA.
+   // Los datos se escriben desde la fila CONSEJERIA_START_ROW (base 1).
+   private static final String CONSEJERIA_FILE_NAME = "plantilla_familia_consejeria.xlsx";
+   private static final int CONSEJERIA_START_ROW = 4;
+
    private final FamiliaReportingRepositoryPort repository;
 
    @Override
    @Transactional(readOnly = true)
    public byte[] generateFichaFamiliaExcelReport(LocalDate fechaIni, LocalDate fechaFin, Integer idUnidadOrganica) {
-      if (fechaIni != null && fechaFin != null && fechaIni.isAfter(fechaFin)) {
-         throw new IllegalArgumentException("fechaIni no puede ser posterior a fechaFin");
-      }
-      if (idUnidadOrganica != null && idUnidadOrganica < -1) {
-         throw new IllegalArgumentException("idUnidadOrganica debe ser mayor o igual a -1");
-      }
+      this.validateFilters(fechaIni, fechaFin, idUnidadOrganica);
 
       List<Map<String, Object>> dataset = this.repository.listFichaFamilia(fechaIni, fechaFin, idUnidadOrganica);
 
@@ -43,6 +59,49 @@ public class FamiliaExcelReportingService extends BaseReportingService implement
 
       return super.excelTemplateReportingService.generateFromTemplate(BASE_PATH, FILE_NAME,
             ExcelTemplateOptions.startingAtRow(START_ROW), dataset);
+   }
+
+   @Override
+   @Transactional(readOnly = true)
+   public byte[] generateFamiliaTallerOcupacionalExcelReport(LocalDate fechaIni, LocalDate fechaFin,
+         Integer idUnidadOrganica) {
+      this.validateFilters(fechaIni, fechaFin, idUnidadOrganica);
+
+      List<Map<String, Object>> dataset = this.repository.listFamiliaTallerOcupacional(fechaIni, fechaFin,
+            idUnidadOrganica);
+
+      if (dataset == null || dataset.isEmpty()) {
+         throw new NotFoundException();
+      }
+
+      return super.excelTemplateReportingService.generateFromTemplate(BASE_PATH, TALLER_OCUPACIONAL_FILE_NAME,
+            ExcelTemplateOptions.startingAtRow(TALLER_OCUPACIONAL_START_ROW), dataset);
+   }
+
+   @Override
+   @Transactional(readOnly = true)
+   public byte[] generateFamiliaConsejeriaExcelReport(LocalDate fechaIni, LocalDate fechaFin,
+         Integer idUnidadOrganica) {
+      this.validateFilters(fechaIni, fechaFin, idUnidadOrganica);
+
+      List<Map<String, Object>> dataset = this.repository.listFamiliaConsejeria(fechaIni, fechaFin,
+            idUnidadOrganica);
+
+      if (dataset == null || dataset.isEmpty()) {
+         throw new NotFoundException();
+      }
+
+      return super.excelTemplateReportingService.generateFromTemplate(BASE_PATH, CONSEJERIA_FILE_NAME,
+            ExcelTemplateOptions.startingAtRow(CONSEJERIA_START_ROW), dataset);
+   }
+
+   private void validateFilters(LocalDate fechaIni, LocalDate fechaFin, Integer idUnidadOrganica) {
+      if (fechaIni != null && fechaFin != null && fechaIni.isAfter(fechaFin)) {
+         throw new IllegalArgumentException("fechaIni no puede ser posterior a fechaFin");
+      }
+      if (idUnidadOrganica != null && idUnidadOrganica < -1) {
+         throw new IllegalArgumentException("idUnidadOrganica debe ser mayor o igual a -1");
+      }
    }
 
    @Override
