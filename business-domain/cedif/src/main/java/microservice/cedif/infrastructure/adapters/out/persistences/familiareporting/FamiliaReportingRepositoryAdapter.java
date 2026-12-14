@@ -73,4 +73,94 @@ public class FamiliaReportingRepositoryAdapter extends BaseOracleRepository impl
             "p_cursor_out");
    }
 
+   @Override
+   public List<Map<String, Object>> listFamiliaCompetenciasParentales(LocalDate fechaIni, LocalDate fechaFin,
+         Integer idUnidadOrganica) {
+      Map<String, Object> inParams = new HashMap<>();
+      inParams.put("p_fecha_ini", fechaIni != null ? java.sql.Date.valueOf(fechaIni) : null);
+      inParams.put("p_fecha_fin", fechaFin != null ? java.sql.Date.valueOf(fechaFin) : null);
+      // -1 equivale a todas las unidades orgánicas
+      inParams.put("p_id_unidad_organica", idUnidadOrganica != null ? idUnidadOrganica : -1);
+      return this.executeProcedureAndFetchResult("PRC_CEDIF_COMPETENCIAS_PARENTALES_LISTAR", inParams,
+            "p_cursor_out");
+   }
+
+   @Override
+   public List<Map<String, Object>> listNnaDatos(LocalDate fechaIni, LocalDate fechaFin,
+         Integer idUnidadOrganica) {
+      Map<String, Object> inParams = new HashMap<>();
+      inParams.put("p_fecha_ini", fechaIni != null ? java.sql.Date.valueOf(fechaIni) : null);
+      inParams.put("p_fecha_fin", fechaFin != null ? java.sql.Date.valueOf(fechaFin) : null);
+      // -1 equivale a todas las unidades orgánicas
+      inParams.put("p_id_unidad_organica", idUnidadOrganica != null ? idUnidadOrganica : -1);
+      return this.executeProcedureAndFetchResult("PRC_CEDIF_NNA_LISTAR", inParams, "p_cursor_out");
+   }
+
+   @Override
+   public List<Map<String, Object>> listNnaEvaluacionEducativa(LocalDate fechaIni, LocalDate fechaFin,
+         Integer idUnidadOrganica) {
+      Map<String, Object> inParams = new HashMap<>();
+      inParams.put("p_fecha_ini", fechaIni != null ? java.sql.Date.valueOf(fechaIni) : null);
+      inParams.put("p_fecha_fin", fechaFin != null ? java.sql.Date.valueOf(fechaFin) : null);
+      // -1 equivale a todas las unidades orgánicas
+      inParams.put("p_id_unidad_organica", idUnidadOrganica != null ? idUnidadOrganica : -1);
+      return this.executeProcedureAndFetchResult("PRC_CEDIF_EVALUACION_EDUCATIVA_NNA_LISTAR", inParams,
+            "p_cursor_out");
+   }
+
+   @Override
+   public List<Map<String, Object>> listNnaIntervencion(LocalDate fechaIni, LocalDate fechaFin,
+         Integer idUnidadOrganica) {
+      Map<String, Object> inParams = new HashMap<>();
+      inParams.put("p_fecha_ini", fechaIni != null ? java.sql.Date.valueOf(fechaIni) : null);
+      inParams.put("p_fecha_fin", fechaFin != null ? java.sql.Date.valueOf(fechaFin) : null);
+      // -1 equivale a todas las unidades orgánicas
+      inParams.put("p_id_unidad_organica", idUnidadOrganica != null ? idUnidadOrganica : -1);
+      return this.executeProcedureAndFetchResult("PRC_CEDIF_INTERVENCION_NNA_LISTAR", inParams, "p_cursor_out");
+   }
+
+   @Override
+   public List<Map<String, Object>> listNnaPreseleccion(LocalDate fechaIni, LocalDate fechaFin,
+         Integer idUnidadOrganica) {
+      Map<String, Object> inParams = new HashMap<>();
+      inParams.put("p_fecha_ini", fechaIni != null ? java.sql.Date.valueOf(fechaIni) : null);
+      inParams.put("p_fecha_fin", fechaFin != null ? java.sql.Date.valueOf(fechaFin) : null);
+      // -1 equivale a todas las unidades orgánicas
+      inParams.put("p_id_unidad_organica", idUnidadOrganica != null ? idUnidadOrganica : -1);
+      return this.executeProcedureAndFetchResult("PRC_CEDIF_PRESELECCION_NNA_LISTAR", inParams, "p_cursor_out");
+   }
+
+   @Override
+   public List<Map<String, Object>> listNnaCotejo(LocalDate fechaIni, LocalDate fechaFin,
+         Integer idUnidadOrganica) {
+      Map<String, Object> inParams = new HashMap<>();
+      inParams.put("p_fecha_ini", fechaIni != null ? java.sql.Date.valueOf(fechaIni) : null);
+      inParams.put("p_fecha_fin", fechaFin != null ? java.sql.Date.valueOf(fechaFin) : null);
+      // -1 equivale a todas las unidades orgánicas
+      inParams.put("p_id_unidad_organica", idUnidadOrganica != null ? idUnidadOrganica : -1);
+      return this.executeProcedureAndFetchResult("PRC_CEDIF_COTEJO_NNA_LISTAR", inParams, "p_cursor_out");
+   }
+
+   @Override
+   public List<Map<String, Object>> listNnaReevaluacion(LocalDate fechaIni, LocalDate fechaFin,
+         Integer idUnidadOrganica) {
+      Map<String, Object> inParams = new HashMap<>();
+      inParams.put("p_fecha_ini", fechaIni != null ? java.sql.Date.valueOf(fechaIni) : null);
+      inParams.put("p_fecha_fin", fechaFin != null ? java.sql.Date.valueOf(fechaFin) : null);
+      // -1 equivale a todas las unidades orgánicas
+      inParams.put("p_id_unidad_organica", idUnidadOrganica != null ? idUnidadOrganica : -1);
+      return this.executeProcedureAndFetchResult("PRC_CEDIF_REEVALUACION_NNA_LISTAR", inParams, "p_cursor_out");
+   }
+
+   @Override
+   public List<Map<String, Object>> listNnaDerivacion(LocalDate fechaIni, LocalDate fechaFin,
+         Integer idUnidadOrganica) {
+      Map<String, Object> inParams = new HashMap<>();
+      inParams.put("p_fecha_ini", fechaIni != null ? java.sql.Date.valueOf(fechaIni) : null);
+      inParams.put("p_fecha_fin", fechaFin != null ? java.sql.Date.valueOf(fechaFin) : null);
+      // -1 equivale a todas las unidades orgánicas
+      inParams.put("p_id_unidad_organica", idUnidadOrganica != null ? idUnidadOrganica : -1);
+      return this.executeProcedureAndFetchResult("PRC_CEDIF_DERIVACION_NNA_LISTAR", inParams, "p_cursor_out");
+   }
+
 }

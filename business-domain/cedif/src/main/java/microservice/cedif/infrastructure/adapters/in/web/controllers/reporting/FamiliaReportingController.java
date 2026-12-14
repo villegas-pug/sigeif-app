@@ -72,4 +72,94 @@ public class FamiliaReportingController extends BaseRestController {
       return super.buildDownloadResponseEntity("familia_intervencion_cedif.xlsx", reporting);
    }
 
+   @GetMapping(path = { "/generateFamiliaCompetenciasParentalesExcelReport" })
+   public ResponseEntity<byte[]> generateFamiliaCompetenciasParentalesExcelReport(
+         @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaIni,
+         @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaFin,
+         @RequestParam(required = false) Integer idUnidadOrganica) {
+
+      byte[] reporting = this.service.generateFamiliaCompetenciasParentalesExcelReport(fechaIni, fechaFin,
+            idUnidadOrganica);
+
+      return super.buildDownloadResponseEntity("familia_competencias_parentales_cedif.xlsx", reporting);
+   }
+
+   @GetMapping(path = { "/generateNnaDatosExcelReport" })
+   public ResponseEntity<byte[]> generateNnaDatosExcelReport(
+         @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaIni,
+         @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaFin,
+         @RequestParam(required = false) Integer idUnidadOrganica) {
+
+      byte[] reporting = this.service.generateNnaDatosExcelReport(fechaIni, fechaFin, idUnidadOrganica);
+
+      return super.buildDownloadResponseEntity("nna_datos_cedif.xlsx", reporting);
+   }
+
+   @GetMapping(path = { "/generateNnaEvaluacionEducativaExcelReport" })
+   public ResponseEntity<byte[]> generateNnaEvaluacionEducativaExcelReport(
+         @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaIni,
+         @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaFin,
+         @RequestParam(required = false) Integer idUnidadOrganica) {
+
+      byte[] reporting = this.service.generateNnaEvaluacionEducativaExcelReport(fechaIni, fechaFin,
+            idUnidadOrganica);
+
+      return super.buildDownloadResponseEntity("nna_evaluacion_educativa_cedif.xlsx", reporting);
+   }
+
+   @GetMapping(path = { "/generateNnaIntervencionExcelReport" })
+   public ResponseEntity<byte[]> generateNnaIntervencionExcelReport(
+         @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaIni,
+         @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaFin,
+         @RequestParam(required = false) Integer idUnidadOrganica) {
+
+      byte[] reporting = this.service.generateNnaIntervencionExcelReport(fechaIni, fechaFin, idUnidadOrganica);
+
+      return super.buildDownloadResponseEntity("nna_intervencion_cedif.xlsx", reporting);
+   }
+
+   @GetMapping(path = { "/generateNnaPreseleccionExcelReport" })
+   public ResponseEntity<byte[]> generateNnaPreseleccionExcelReport(
+         @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaIni,
+         @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaFin,
+         @RequestParam(required = false) Integer idUnidadOrganica) {
+
+      byte[] reporting = this.service.generateNnaPreseleccionExcelReport(fechaIni, fechaFin, idUnidadOrganica);
+
+      return super.buildDownloadResponseEntity("nna_preseleccion_cedif.xlsx", reporting);
+   }
+
+   @GetMapping(path = { "/generateNnaCotejoExcelReport" })
+   public ResponseEntity<byte[]> generateNnaCotejoExcelReport(
+         @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaIni,
+         @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaFin,
+         @RequestParam(required = false) Integer idUnidadOrganica) {
+
+      byte[] reporting = this.service.generateNnaCotejoExcelReport(fechaIni, fechaFin, idUnidadOrganica);
+
+      return super.buildDownloadResponseEntity("nna_cotejo_cedif.xlsx", reporting);
+   }
+
+   @GetMapping(path = { "/generateNnaReevaluacionExcelReport" })
+   public ResponseEntity<byte[]> generateNnaReevaluacionExcelReport(
+         @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaIni,
+         @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaFin,
+         @RequestParam(required = false) Integer idUnidadOrganica) {
+
+      byte[] reporting = this.service.generateNnaReevaluacionExcelReport(fechaIni, fechaFin, idUnidadOrganica);
+
+      return super.buildDownloadResponseEntity("nna_reevaluacion_cedif.xlsx", reporting);
+   }
+
+   @GetMapping(path = { "/generateNnaDerivacionExcelReport" })
+   public ResponseEntity<byte[]> generateNnaDerivacionExcelReport(
+         @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaIni,
+         @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaFin,
+         @RequestParam(required = false) Integer idUnidadOrganica) {
+
+      byte[] reporting = this.service.generateNnaDerivacionExcelReport(fechaIni, fechaFin, idUnidadOrganica);
+
+      return super.buildDownloadResponseEntity("nna_derivacion_cedif.xlsx", reporting);
+   }
+
 }

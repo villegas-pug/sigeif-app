@@ -21,4 +21,28 @@ public interface FamiliaReportingRepositoryPort {
    public List<Map<String, Object>> listFamiliaIntervencion(LocalDate fechaIni, LocalDate fechaFin,
          Integer idUnidadOrganica);
 
+   public List<Map<String, Object>> listFamiliaCompetenciasParentales(LocalDate fechaIni, LocalDate fechaFin,
+         Integer idUnidadOrganica);
+
+   public List<Map<String, Object>> listNnaDatos(LocalDate fechaIni, LocalDate fechaFin,
+         Integer idUnidadOrganica);
+
+   public List<Map<String, Object>> listNnaEvaluacionEducativa(LocalDate fechaIni, LocalDate fechaFin,
+         Integer idUnidadOrganica);
+
+   public List<Map<String, Object>> listNnaIntervencion(LocalDate fechaIni, LocalDate fechaFin,
+         Integer idUnidadOrganica);
+
+   public List<Map<String, Object>> listNnaPreseleccion(LocalDate fechaIni, LocalDate fechaFin,
+         Integer idUnidadOrganica);
+
+   public List<Map<String, Object>> listNnaCotejo(LocalDate fechaIni, LocalDate fechaFin,
+         Integer idUnidadOrganica);
+
+   public List<Map<String, Object>> listNnaReevaluacion(LocalDate fechaIni, LocalDate fechaFin,
+         Integer idUnidadOrganica);
+
+   public List<Map<String, Object>> listNnaDerivacion(LocalDate fechaIni, LocalDate fechaFin,
+         Integer idUnidadOrganica);
+
 }
