@@ -1,0 +1,31 @@
+package microservice.cedif.infrastructure.adapters.out.persistences.familiareporting;
+
+import java.time.LocalDate;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import javax.sql.DataSource;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Repository;
+import microservice.cedif.domain.ports.out.FamiliaReportingRepositoryPort;
+import microservice.shared_data.repositories.BaseOracleRepository;
+
+@Repository
+public class FamiliaReportingRepositoryAdapter extends BaseOracleRepository implements FamiliaReportingRepositoryPort {
+
+   public FamiliaReportingRepositoryAdapter(JdbcTemplate jdbcTemplate, DataSource dataSource) {
+      super(jdbcTemplate, dataSource);
+   }
+
+   @Override
+   public List<Map<String, Object>> listFichaFamilia(LocalDate fechaIni, LocalDate fechaFin,
+         Integer idUnidadOrganica) {
+      Map<String, Object> inParams = new HashMap<>();
+      inParams.put("p_fecha_ini", fechaIni != null ? java.sql.Date.valueOf(fechaIni) : null);
+      inParams.put("p_fecha_fin", fechaFin != null ? java.sql.Date.valueOf(fechaFin) : null);
+      // -1 equivale a todas las unidades orgánicas
+      inParams.put("p_id_unidad_organica", idUnidadOrganica != null ? idUnidadOrganica : -1);
+      return this.executeProcedureAndFetchResult("PRC_CEDIF_FICHA_FAMILIA_LISTAR", inParams, "p_cursor_out");
+   }
+
+}

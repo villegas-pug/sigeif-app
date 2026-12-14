@@ -22,6 +22,15 @@ The OUT cursor is `p_resultado`. Do not infer a different cursor name.
 - Ask before editing `shared/`, existing scheduler configuration outside the new block, or another module.
 - Never start the scheduling service or trigger schedulers as verification.
 
+## Template variant
+
+Use it only when the request provides an Excel template; otherwise keep `generateExcelFileAndSave`.
+
+- Additional inputs: template file name, base path inside the scheduling module's `resources` (default `templates/excel/`), and start row (1-based, mandatory). Start column defaults to 1.
+- Call `generateTemplateExcelFileAndSave(basePath, fileName, ExcelTemplateOptions.startingAtRow(n), dataset)` from `BaseReportingService` instead of `generateExcelFileAndSave`. It keeps the configured output path and file name.
+- Base path, file name, and start row are constants of the use case implementation; no new `application.yml` keys.
+- Mapping is positional: document in a comment the cursor column order and that it must match the template columns. Never create or edit the `.xlsx` binary.
+
 ## Summary
 
 Report module and report names, procedure inputs, cron and output configuration, files created or updated, empty-dataset policy, pending ambiguities, and verification not run. Do not run tests, builds, compilations, services, schedulers, or Git actions.

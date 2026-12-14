@@ -16,6 +16,7 @@ Use this skill only for technical analysis. Do not edit files or choose implemen
    - Procedure-only module using `BaseOracleRepository`.
    - HTTP Excel reporting in an existing business module.
    - Scheduled report under `business-domain/scheduling/`.
+   - For either report type, detect whether the request uses an Excel template stored in `resources`. If so, require template file name, base path, and start row (1-based); the specialist uses the template variant of its skill. Changes to `BaseExcelTemplateReportingService` or `ExcelTemplateOptions` in `shared-data` are out of that route and need explicit confirmation.
 3. Ask only for missing mandatory inputs. A database change requires complete DDL; a stored-procedure flow requires its exact name and complete body, except scheduled reporting may instead use a complete IN parameter list.
 4. Identify cross-module, shared-data, controller, and configuration impact. Require confirmation for each impact outside the target module.
 5. Do not expose datasource credentials, JWT secrets, or other sensitive configuration values.

@@ -8,12 +8,12 @@ metadata:
       harness: opencode
       name: create-scheduled-report
       path: ".opencode/skills/create-scheduled-report/SKILL.md"
-    source_sha256: "fc711f6541ea5d6d8abab8712180e0cb4f14f25b4b0c1f09cafbdf39b11818a7"
+    source_sha256: "b2bdf7da725ba6e24d8d1bdd0dd112c2fb9a7ecef02f15aba9cd83eeef67ef2b"
     files: []
     transformations: [add-provenance]
     losses: []
-    generated_sha256: "3c79fd091d9304433cbe75a2a48796e0821ccfb2868379775894eebaa150bf80"
-    synced_at: "2026-10-05T15:35:29Z"
+    generated_sha256: "4a57e7e64c7f2f5f272f968b1006e47a7858e1acf73aa5d7576dd46bca96446d"
+    synced_at: "2026-12-13T06:56:21Z"
 ---
 
 # Create Scheduled Report
@@ -34,6 +34,15 @@ The OUT cursor is `p_resultado`. Do not infer a different cursor name.
 - Add only the required block to `business-domain/scheduling/src/main/resources/application.yml`; do not modify profile files.
 - Ask before editing `shared/`, existing scheduler configuration outside the new block, or another module.
 - Never start the scheduling service or trigger schedulers as verification.
+
+## Template variant
+
+Use it only when the request provides an Excel template; otherwise keep `generateExcelFileAndSave`.
+
+- Additional inputs: template file name, base path inside the scheduling module's `resources` (default `templates/excel/`), and start row (1-based, mandatory). Start column defaults to 1.
+- Call `generateTemplateExcelFileAndSave(basePath, fileName, ExcelTemplateOptions.startingAtRow(n), dataset)` from `BaseReportingService` instead of `generateExcelFileAndSave`. It keeps the configured output path and file name.
+- Base path, file name, and start row are constants of the use case implementation; no new `application.yml` keys.
+- Mapping is positional: document in a comment the cursor column order and that it must match the template columns. Never create or edit the `.xlsx` binary.
 
 ## Summary
 

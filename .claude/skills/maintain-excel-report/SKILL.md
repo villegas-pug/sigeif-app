@@ -8,12 +8,12 @@ metadata:
       harness: opencode
       name: maintain-excel-report
       path: ".opencode/skills/maintain-excel-report/SKILL.md"
-    source_sha256: "b9ad0fda4ce642ecdb2d562655a30e0c064eb5fa1ac664fd839a9ec07bb8b3ab"
+    source_sha256: "43aae98a8379579ab9f3aaba9b0ed13ece885c71d31676000aa619b49c4e6331"
     files: []
     transformations: [add-provenance]
     losses: []
-    generated_sha256: "cc848d2ef79f38d12994ea78aebb54cf152178f9c6d4ceba27ab518d3bbe3870"
-    synced_at: "2026-10-05T15:35:29Z"
+    generated_sha256: "c99fff446e071a0853c986f03da7dcc522c89758a5dd033afdcd26951a984161"
+    synced_at: "2026-12-13T06:56:21Z"
 ---
 
 # Maintain Excel Report
@@ -26,6 +26,7 @@ Require microservice, module, and concrete change request. Verify that the modul
 - Preserve `BaseOracleRepository`, `List<Map<String, Object>>`, `BaseRestController`, and the existing reporting base pattern unless the approved scope explicitly changes one.
 - Keep `NotFoundException()` for empty datasets unless the request explicitly changes the policy.
 - Ask before changes outside the reporting area or any broad architecture rewrite.
+- If the report uses `excelTemplateReportingService.generateFromTemplate(...)`, treat it as a template report: keep the constants (base path under `resources`, file name, start row 1-based), the positional column mapping, and the documented column order. A change in dataset columns or order requires updating that documentation and warning that the template must match. Never edit the `.xlsx` binary or `shared-data`.
 
 ## Summary
 

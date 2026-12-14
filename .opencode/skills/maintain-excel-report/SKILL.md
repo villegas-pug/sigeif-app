@@ -13,6 +13,7 @@ Require microservice, module, and concrete change request. Verify that the modul
 - Preserve `BaseOracleRepository`, `List<Map<String, Object>>`, `BaseRestController`, and the existing reporting base pattern unless the approved scope explicitly changes one.
 - Keep `NotFoundException()` for empty datasets unless the request explicitly changes the policy.
 - Ask before changes outside the reporting area or any broad architecture rewrite.
+- If the report uses `excelTemplateReportingService.generateFromTemplate(...)`, treat it as a template report: keep the constants (base path under `resources`, file name, start row 1-based), the positional column mapping, and the documented column order. A change in dataset columns or order requires updating that documentation and warning that the template must match. Never edit the `.xlsx` binary or `shared-data`.
 
 ## Summary
 

@@ -8,12 +8,12 @@ metadata:
       harness: opencode
       name: analyze-backend-change
       path: ".opencode/skills/analyze-backend-change/SKILL.md"
-    source_sha256: "0aeb245fb88c342ea30b6bd87eff4662193721b812fe6722a7682565d68a2689"
+    source_sha256: "6ffd44f91668a180900dab43c5a1930351ce686b94f70879b48a827befde8de1"
     files: []
     transformations: [add-provenance]
     losses: []
-    generated_sha256: "ff75cae172948f9f8a965cef459bb4b072b44206d7cbc5e69e7b3f4518e651e8"
-    synced_at: "2026-10-05T15:35:29Z"
+    generated_sha256: "f823538e38c3da24b7cb5da6950afc8578e16f75b5341caba0210fa84d54a460"
+    synced_at: "2026-12-13T06:56:21Z"
 ---
 
 # Analyze Backend Change
@@ -29,6 +29,7 @@ Use this skill only for technical analysis. Do not edit files or choose implemen
    - Procedure-only module using `BaseOracleRepository`.
    - HTTP Excel reporting in an existing business module.
    - Scheduled report under `business-domain/scheduling/`.
+   - For either report type, detect whether the request uses an Excel template stored in `resources`. If so, require template file name, base path, and start row (1-based); the specialist uses the template variant of its skill. Changes to `BaseExcelTemplateReportingService` or `ExcelTemplateOptions` in `shared-data` are out of that route and need explicit confirmation.
 3. Ask only for missing mandatory inputs. A database change requires complete DDL; a stored-procedure flow requires its exact name and complete body, except scheduled reporting may instead use a complete IN parameter list.
 4. Identify cross-module, shared-data, controller, and configuration impact. Require confirmation for each impact outside the target module.
 5. Do not expose datasource credentials, JWT secrets, or other sensitive configuration values.
